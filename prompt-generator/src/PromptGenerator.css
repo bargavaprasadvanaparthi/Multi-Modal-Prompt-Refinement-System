@@ -1,0 +1,44 @@
+h1 {
+  text-align: center;
+}
+
+#container {
+  height: 100px;
+  width: 80%;
+  border: 2px solid black;
+  padding: 20px;
+  margin: 0 auto;
+  background-color: grey;
+}
+
+input[type="text"] {
+  width: 80%;
+  height: 50px;
+}
+
+button {
+  height: 30px;
+  width: 50px;
+  margin-top: 10px;
+  border-radius: 15%;
+  
+}
+
+button:hover {
+  transform: scale(1.1);
+ 
+
+}
+
+button:active {
+  background-color: red;
+}
+
+#outPutcontainer{
+  min-height: 100px;
+  width: 80%;
+  border: 2px solid black;
+  padding: 20px;
+  margin: 0 auto;
+  background-color: lightgrey;
+}

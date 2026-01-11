@@ -1,0 +1,127 @@
+# Project Documentation – Multi-Modal Prompt Refinement System
+
+## 1. Problem Understanding
+
+The objective of this task was to design a system capable of processing different input types and converting them into a consistent, structured prompt format for AI systems.
+
+The main challenge lies in handling ambiguity, missing details, and conflicting signals across multiple inputs while keeping the logic explainable.
+
+---
+
+## 2. System Architecture
+
+The system follows a client–server model:
+
+- **Frontend (React)**  
+  Handles user input, file uploads, output display, and alerts.
+
+- **Backend (Node.js + Express)**  
+  Performs input parsing, refinement logic, validation, and structured response generation.
+
+All refinement logic is centralized in the backend.
+
+---
+
+## 3. Prompt Blueprint Design
+
+The refined prompt is represented using a structured object containing:
+
+- `product_intent`
+- `functional_requirements`
+- `technical_requirements`
+- `assumptions`
+- `missing_information`
+- `alert`
+- `multipleDomains`
+
+This structure ensures consistency and predictability for downstream processing.
+
+---
+
+## 4. Multi-Modal Input Handling
+
+### Plain Text
+Plain text serves as the primary input signal and is always processed.
+
+### Text Files (`.txt`)
+- Processed in memory using Multer
+- Content extracted using buffer decoding
+- Merged with user text input
+
+This avoids filesystem dependencies and keeps the backend stateless.
+
+### PDF Files
+PDFs are accepted as reference inputs only.
+
+Due to Node.js v22 compatibility issues with PDF parsing libraries, automatic extraction is intentionally skipped. Instead, the system:
+- flags the input,
+- informs the user via alert,
+- continues processing safely.
+
+---
+
+## 5. Prompt Refinement Logic
+
+### Product Intent Detection
+- Domain keywords are checked independently
+- A count of detected domains is maintained
+- If more than one domain is detected:
+  - the system raises an alert
+  - the user is asked to provide one prompt at a time
+
+This prevents silent conflicts between multiple input sources.
+
+### Functional & Technical Requirements
+- Extracted independently
+- Multiple requirements can coexist
+- Based on keyword detection
+
+---
+
+## 6. Handling Missing or Ambiguous Information
+
+If required details are missing:
+- the system does not fail
+- missing items are explicitly listed
+- reasonable assumptions are added
+
+This improves transparency and explainability.
+
+---
+
+## 7. Validation and Error Handling
+
+- Undefined or vague inputs are handled safely
+- Conflicting domains generate alerts
+- Unsupported file types do not crash the system
+- All feedback is communicated through structured responses
+
+---
+
+## 8. Alternative Approaches Considered
+
+- Using large language models for refinement  
+- Full PDF and image OCR  
+
+These were intentionally scoped out to maintain system stability and explainability within the given time constraints.
+
+---
+
+## 9. AI Assistance vs Original Contribution
+
+AI tools were used for brainstorming and validation.
+
+Original contributions include:
+- system architecture design
+- prompt blueprint structure
+- conflict detection logic
+- validation strategy
+- trade-off decisions
+
+All AI suggestions were critically evaluated before implementation.
+
+---
+
+## 10. Conclusion
+
+This project demonstrates a structured and explainable approach to multi-modal prompt refinement, prioritizing clarity, robustness, and thoughtful design over complexity.
